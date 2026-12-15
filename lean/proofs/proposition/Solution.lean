@@ -1,0 +1,6 @@
+import Target
+import CertifiedEstimates
+
+theorem wishpool_solution : wishpool_target_prop :=
+  PolynomialSublevel.sharp_bound_of_estimates PolynomialSublevel.firstEstimateCertified
+    PolynomialSublevel.secondEstimateCertified PolynomialSublevel.thirdEstimateCertified
