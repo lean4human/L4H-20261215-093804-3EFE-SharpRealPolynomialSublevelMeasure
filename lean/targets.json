@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999",
       "source": {
-        "revision": "76a05d7228cf6d36e6ce5b38e9f29831d7c5aabe",
+        "revision": "fda3591243a81b9a93fe46e783c93033fb45529b",
         "path": "README.md",
-        "sha256": "103777ca3cf5340a6ecb531f9349569a1e917fcaafd82767daf609c740512a05",
+        "sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03",
         "authors": [
           "Paul Erdős",
           "Fritz Herzog",
