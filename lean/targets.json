@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999",
-      "source": {
-        "revision": "fda3591243a81b9a93fe46e783c93033fb45529b",
-        "path": "README.md",
-        "sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03",
-        "authors": [
-          "Paul Erdős",
-          "Fritz Herzog",
-          "George Piranian"
-        ],
-        "locator": "Erdős–Herzog–Piranian (1958), §3, Problem 1, supremum for the unit interval, and the conjecture immediately after it, printed p. 131 (PDF p. 7).",
-        "prior_credit": "Elbert completed the published proof of the uniform upper bound in 1968 following Part I in 1966. Terence Tao later gave a logarithmic-potential proof. The quadratic with the two endpoints as roots attains the bound."
-      },
       "reading": {
         "en": {
           "statement": "For each admissible polynomial $f$, let $E(f)=\\{x\\in\\mathbb{R}: |f(x)|<1\\}$ and let $\\lambda(E(f))$ be its Lebesgue measure. Prove that the supremum of $\\lambda(E(f))$ over all admissible $f$ is $2\\sqrt{2}$.",
@@ -37,7 +23,45 @@
           "title": "埃尔德什、赫尔佐格和皮拉尼安的实多项式次水平集测度锐上界",
           "value": "零点位置受到限制时，严格单位次水平集的勒贝格测度有精确上界。以区间两个端点为零点的二次多项式取得这个上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "对每个非常数实多项式，满足 |f(x)|=1 的实数是 f−1 或 f+1 的根。两个多项式均非零，故这部分为有限零测集。闭次水平集的上界也可直接由集合包含关系传给严格次水平集。 区间两端点可以为根，严格阈值的等号点被排除。",
+        "correspondence": {
+          "conclusion": "对合格多项式的子类型取上确界，严格次水平集测度以扩展非负实数表示。等式要求每个合格多项式的测度至多为该常数，且上确界至少为该常数。 取 f=X²−1。严格不等式 |x²−1|<1 等价于 0<x²<2。对应集合为 (−√2,0)∪(0,√2)，勒贝格测度为 2√2，所以上界可达。",
+          "correspondence": "两语冻结题面和假设均表达同一实数域、严格阈值、闭零点区间以及全体合格多项式的精确上确界。",
+          "definitions": "E(f) 在实轴上的截面对应实变量集合，λ 对应实数域上的 volume。",
+          "hypotheses": "实数域上的首一多项式非零，唯一的首一常数是 1。故 f.Monic 与 f ≠ 1 合起来恰好表示非常数首一多项式。 Polynomial.roots 是实根的多重集。筛选属于 Set.Icc 的根后，基数等于 natDegree，表示按重数已计满所有次数。对非零实多项式，这恰好给出在实数域完全分裂且每个根都属于该闭区间。",
+          "reviewer": "site-review-xyqqRw7cAz6D3fXMkKbuR9WaKB_aSMB469jfhHIi7w0",
+          "scope": "本题选取原刊明示的单位区间上确界分问。次数任取正整数，零点可以在区间内部或端点。原刊一般半径的上下确界、单位区间的下确界、直径和连通分支长度是各自独立的量。",
+          "source_statement": "原刊 §1 第 125 页公式 (1) 将多项式写成首一线性因子的乘积，并用严格不等式定义 E。§3 第 131 页问题 1 询问 Iᵣ 上的上下确界，紧随其后的猜想对单位闭区间 I 给出统一测度上界。"
+        },
+        "dependencies": "形式目标引用 Mathlib 的实多项式根多重集、实数上的勒贝格测度和扩展非负实数上确界。来源核对采用原刊及两份固定的后续解答节录。",
+        "domains": "自变量取整个实数域，系数和零点为实数，根按重数计。测度和上确界取扩展非负实数。",
+        "evidence": {
+          "audit_sha256": "aa889cb08710f65823d07fc67d74dbbf48a1b4a5c97685af3ba0a5fa8541e639",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5376b94d8889c3eac6da69814db76e95d420ce26827620c4672e0001ed5841b"
+        },
+        "nonvacuity": "取 f=X²−1。严格不等式 |x²−1|<1 等价于 0<x²<2。对应集合为 (−√2,0)∪(0,√2)，勒贝格测度为 2√2，所以上界可达。",
+        "preparer": "site-publication-fda3591243a81b9a93fe46e783c93033fb45529b",
+        "reviewer": "site-review-xyqqRw7cAz6D3fXMkKbuR9WaKB_aSMB469jfhHIi7w0",
+        "source_sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03",
+        "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "Erdős–Herzog–Piranian (1958), §3, Problem 1, supremum for the unit interval, and the conjecture immediately after it, printed p. 131 (PDF p. 7).",
+        "path": "README.md",
+        "prior_credit": "Elbert completed the published proof of the uniform upper bound in 1968 following Part I in 1966. Terence Tao later gave a logarithmic-potential proof. The quadratic with the two endpoints as roots attains the bound.",
+        "revision": "fda3591243a81b9a93fe46e783c93033fb45529b",
+        "sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03"
+      },
+      "state": "ready",
+      "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999"
     }
   }
 }
