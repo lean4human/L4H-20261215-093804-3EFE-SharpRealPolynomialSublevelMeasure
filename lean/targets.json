@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-093804-3EFE-SharpRealPolynomialSublevelMeasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999",
+      "source": {
+        "revision": "76a05d7228cf6d36e6ce5b38e9f29831d7c5aabe",
+        "path": "README.md",
+        "sha256": "103777ca3cf5340a6ecb531f9349569a1e917fcaafd82767daf609c740512a05",
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "Erdős–Herzog–Piranian (1958), §3, Problem 1, supremum for the unit interval, and the conjecture immediately after it, printed p. 131 (PDF p. 7).",
+        "prior_credit": "Elbert completed the published proof of the uniform upper bound in 1968 following Part I in 1966. Terence Tao later gave a logarithmic-potential proof. The quadratic with the two endpoints as roots attains the bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each admissible polynomial $f$, let $E(f)=\\{x\\in\\mathbb{R}: |f(x)|<1\\}$ and let $\\lambda(E(f))$ be its Lebesgue measure. Prove that the supremum of $\\lambda(E(f))$ over all admissible $f$ is $2\\sqrt{2}$.",
+          "title": "Erdős–Herzog–Piranian’s sharp measure bound for real polynomial sublevel sets",
+          "value": "A restriction on the locations of the roots gives an exact bound on the Lebesgue measure of the strict unit sublevel set. A quadratic with roots at the two endpoints attains the bound."
+        },
+        "zh": {
+          "statement": "对每个满足假设的多项式 $f$，令 $E(f)=\\{x\\in\\mathbb{R}: |f(x)|<1\\}$，用 $\\lambda(E(f))$ 表示其勒贝格测度。证明在所有满足假设的 $f$ 中，$\\lambda(E(f))$ 的上确界是 $2\\sqrt{2}$。",
+          "title": "埃尔德什、赫尔佐格和皮拉尼安的实多项式次水平集测度锐上界",
+          "value": "零点位置受到限制时，严格单位次水平集的勒贝格测度有精确上界。以区间两个端点为零点的二次多项式取得这个上界。"
+        }
+      }
+    }
+  }
 }
