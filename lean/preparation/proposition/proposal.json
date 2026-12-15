@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "nonconstant monic polynomials $f\\in\\mathbb{R}[X]$",
+      "id": "polynomial-family",
+      "lean_fragment": "f : Polynomial ℝ // f.Monic ∧ f ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose roots, counted with multiplicity, are all real and lie in $[-1,1]$.",
+      "id": "real-roots-in-unit-interval",
+      "lean_fragment": "(f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E(f)=\\{x\\in\\mathbb{R}: |f(x)|<1\\}$",
+      "id": "strict-real-sublevel",
+      "lean_fragment": "{x : ℝ | |f.1.eval x| < 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\lambda(E(f))$ be its Lebesgue measure.",
+      "id": "lebesgue-measure",
+      "lean_fragment": "volume {x : ℝ | |f.1.eval x| < 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the supremum of $\\lambda(E(f))$ over all admissible $f$ is $2\\sqrt{2}$.",
+      "id": "sharp-supremum",
+      "lean_fragment": "  (⨆ f : {f : Polynomial ℝ // f.Monic ∧ f ≠ 1 ∧\n    (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},\n    volume {x : ℝ | |f.1.eval x| < 1}) = ENNReal.ofReal (2 * Real.sqrt 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fda3591243a81b9a93fe46e783c93033fb45529b",
+  "reading": {
+    "en": {
+      "contribution": "The result gives the exact largest Lebesgue measure over all positive degrees. The quadratic with roots at the two endpoints attains it.",
+      "credit": "Paul Erdős, Fritz Herzog and George Piranian posed the conjectured bound. Árpád Elbert completed the published proof, and Terence Tao later gave a proof using logarithmic potentials.",
+      "motivation": "How large can the set of real inputs on which a monic polynomial has absolute value below one be when all its roots lie in the closed unit interval?",
+      "statement": "For each admissible polynomial $f$, let $E(f)=\\{x\\in\\mathbb{R}: |f(x)|<1\\}$ and let $\\lambda(E(f))$ be its Lebesgue measure. Prove that the supremum of $\\lambda(E(f))$ over all admissible $f$ is $2\\sqrt{2}$.",
+      "title": "Erdős–Herzog–Piranian’s sharp measure bound for real polynomial sublevel sets"
+    },
+    "zh": {
+      "contribution": "这一结果给出所有正次数多项式的精确最大勒贝格测度。以区间两个端点为根的二次多项式取得该值。",
+      "credit": "保罗·埃尔德什、弗里茨·赫尔佐格和乔治·皮拉尼安提出这一上界猜想。阿尔帕德·埃尔伯特完成了书面证明，陶哲轩后来给出了对数势证明。",
+      "motivation": "首一多项式的全部零点位于单位闭区间时，实轴上使其绝对值小于一的点集可以有多大的测度？",
+      "statement": "对每个满足假设的多项式 $f$，令 $E(f)=\\{x\\in\\mathbb{R}: |f(x)|<1\\}$，用 $\\lambda(E(f))$ 表示其勒贝格测度。证明在所有满足假设的 $f$ 中，$\\lambda(E(f))$ 的上确界是 $2\\sqrt{2}$。",
+      "title": "埃尔德什、赫尔佐格和皮拉尼安的实多项式次水平集测度锐上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-093804-3EFE-SharpRealPolynomialSublevelMeasure",
+  "review_scope": {
+    "boundary_cases": "对每个非常数实多项式，满足 |f(x)|=1 的实数是 f−1 或 f+1 的根。两个多项式均非零，故这部分为有限零测集。闭次水平集的上界也可直接由集合包含关系传给严格次水平集。 区间两端点可以为根，严格阈值的等号点被排除。",
+    "correspondence": {
+      "conclusion": "对合格多项式的子类型取上确界，严格次水平集测度以扩展非负实数表示。等式要求每个合格多项式的测度至多为该常数，且上确界至少为该常数。 取 f=X²−1。严格不等式 |x²−1|<1 等价于 0<x²<2。对应集合为 (−√2,0)∪(0,√2)，勒贝格测度为 2√2，所以上界可达。",
+      "correspondence": "两语冻结题面和假设均表达同一实数域、严格阈值、闭零点区间以及全体合格多项式的精确上确界。",
+      "definitions": "E(f) 在实轴上的截面对应实变量集合，λ 对应实数域上的 volume。",
+      "hypotheses": "实数域上的首一多项式非零，唯一的首一常数是 1。故 f.Monic 与 f ≠ 1 合起来恰好表示非常数首一多项式。 Polynomial.roots 是实根的多重集。筛选属于 Set.Icc 的根后，基数等于 natDegree，表示按重数已计满所有次数。对非零实多项式，这恰好给出在实数域完全分裂且每个根都属于该闭区间。",
+      "reviewer": "site-review-xyqqRw7cAz6D3fXMkKbuR9WaKB_aSMB469jfhHIi7w0",
+      "scope": "本题选取原刊明示的单位区间上确界分问。次数任取正整数，零点可以在区间内部或端点。原刊一般半径的上下确界、单位区间的下确界、直径和连通分支长度是各自独立的量。",
+      "source_statement": "原刊 §1 第 125 页公式 (1) 将多项式写成首一线性因子的乘积，并用严格不等式定义 E。§3 第 131 页问题 1 询问 Iᵣ 上的上下确界，紧随其后的猜想对单位闭区间 I 给出统一测度上界。"
+    },
+    "dependencies": "形式目标引用 Mathlib 的实多项式根多重集、实数上的勒贝格测度和扩展非负实数上确界。来源核对采用原刊及两份固定的后续解答节录。",
+    "domains": "自变量取整个实数域，系数和零点为实数，根按重数计。测度和上确界取扩展非负实数。",
+    "nonvacuity": "取 f=X²−1。严格不等式 |x²−1|<1 等价于 0<x²<2。对应集合为 (−√2,0)∪(0,√2)，勒贝格测度为 2√2，所以上界可达。",
+    "preparer": "site-publication-fda3591243a81b9a93fe46e783c93033fb45529b",
+    "reviewer": "site-review-xyqqRw7cAz6D3fXMkKbuR9WaKB_aSMB469jfhHIi7w0",
+    "source_sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03",
+    "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Fritz Herzog",
+      "George Piranian"
+    ],
+    "locator": "Erdős–Herzog–Piranian (1958), §3, Problem 1, supremum for the unit interval, and the conjecture immediately after it, printed p. 131 (PDF p. 7).",
+    "path": "README.md",
+    "prior_credit": "Elbert completed the published proof of the uniform upper bound in 1968 following Part I in 1966. Terence Tao later gave a logarithmic-potential proof. The quadratic with the two endpoints as roots attains the bound.",
+    "revision": "fda3591243a81b9a93fe46e783c93033fb45529b",
+    "sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03"
+  },
+  "source_digest": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03",
+  "sources": {
+    "README.md": {
+      "sha256": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped Real ENNReal\n\nnoncomputable def wishpool_target_prop : Prop :=\n  (⨆ f : {f : Polynomial ℝ // f.Monic ∧ f ≠ 1 ∧\n    (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},\n    volume {x : ℝ | |f.1.eval x| < 1}) = ENNReal.ofReal (2 * Real.sqrt 2)\n",
+    "state": "preparing",
+    "target_digest": "5c225fc5d4e0071196a0c928e23d80e9dad542f8914a40b9b3be9c7e10d68999"
+  },
+  "target_id": "proposition"
+}

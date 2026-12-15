@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "常数 1 被显式排除，零多项式因首一条件被排除，首一一次式仍可纳入。",
+      "clause": "polynomial-family",
+      "conclusion": "冻结稿的实系数、首一和非常数条件在子类型中齐备。",
+      "definitions": "实数域上的首一多项式非零，唯一的首一常数是 1。故 f.Monic 与 f ≠ 1 合起来恰好表示非常数首一多项式。",
+      "dependencies": "Mathlib 的 Polynomial ℝ 和 Polynomial.Monic。以非零首一多项式的常数情形解释 f ≠ 1。",
+      "hypotheses": "原刊第 125 页的乘积 (1) 从首一多项式出发，具备实际零点的类对应正次数。",
+      "nonvacuity": "X 与 X²−1 都满足这组条件。",
+      "quantifiers": "允许每个正次数以及满足首一条件的实系数多项式。",
+      "scope_and_credit": "出处为 Erdős、Herzog 和 Piranian 原刊 §1，公式 (1)，印刷第 125 页。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "−1 和 1 均可作为根。重根重复计数。区间外或非实根会使区间内计数小于次数。",
+      "clause": "real-roots-in-unit-interval",
+      "conclusion": "筛选后基数等于次数同时落实全实根和整个根多重集属于单位闭区间。",
+      "definitions": "Polynomial.roots 是实根的多重集。筛选属于 Set.Icc 的根后，基数等于 natDegree，表示按重数已计满所有次数。对非零实多项式，这恰好给出在实数域完全分裂且每个根都属于该闭区间。",
+      "dependencies": "Mathlib 的 Polynomial.roots、Polynomial.natDegree、Multiset.filter、Multiset.card 和 Set.Icc。使用首一条件保证多项式非零。",
+      "hypotheses": "原刊第 125 页定义 I 为闭区间，第 131 页猜想要求所有 xν 都在 I。",
+      "nonvacuity": "X²−1 的两个端点根各计一次。X² 的零点计两次。",
+      "quantifiers": "对每个合格多项式的全部根计重，次数任取正整数。",
+      "scope_and_credit": "第 131 页猜想容许所有在 I 内的根配置。定理 3 的端点限定属于原刊的部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "满足 |f(x)|=1 的点被排除。根处函数值为零，因此属于集合。",
+      "clause": "strict-real-sublevel",
+      "conclusion": "集合逐点等于原刊的 E(f)∩L。",
+      "definitions": "f.1 是子类型所含的多项式，f.1.eval x 是实数值。绝对值小于一给出成员条件。",
+      "dependencies": "实数上的 Polynomial.eval、绝对值和严格小于关系。",
+      "hypotheses": "继承实系数、非常数、首一及根位置假设。实轴上的 x 取遍 ℝ。",
+      "nonvacuity": "端点二次式在两个根处都满足严格不等式。在 x=0 时函数值为 −1，故 x=0 被排除。",
+      "quantifiers": "对每个合格 f，在整条实轴上取满足不等式的全部 x。",
+      "scope_and_credit": "原刊 §1 第 125 页明定严格不等式，并令 L 为实轴。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限多个阈值等号点测度为零。两种阈值约定可能给出不同集合，测度相同。",
+      "clause": "lebesgue-measure",
+      "conclusion": "volume 对应原刊第 131 页的 measure |E∩L|，累加所有分支的长度。",
+      "definitions": "实数域上的 volume 是勒贝格测度。Lean 的测度值类型为 ENNReal。",
+      "dependencies": "Mathlib 的 MeasureTheory.volume 实数实例。阈值边界零测使用非常数多项式的有限根集。",
+      "hypotheses": "多项式求值和绝对值连续，严格次水平集为开集，因而可测。",
+      "nonvacuity": "端点二次式的严格次水平集有两个开分支，总长为 2√2。",
+      "quantifiers": "为每个合格 f 的整个严格实次水平集取测度。",
+      "scope_and_credit": "原刊 §3 第 131 页以 measure 指明该量。后续闭次水平上界可应用于这里的严格集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定单位半径。二次式的阈值点 0 和 ±√2 均不属于严格集合。缺去这三点不影响测度。",
+      "clause": "sharp-supremum",
+      "conclusion": "上确界等于 2√2。原刊猜想给出全体上界方向，端点二次式把该方向补成精确值。",
+      "definitions": "ENNReal.ofReal 将非负有限实数 2√2 转为测度的值类型。",
+      "dependencies": "Mathlib 的 ENNReal 完备序上确界、ENNReal.ofReal 与 Real.sqrt。书面上界可由 Elbert 的不等式 (0.1)，或 Tao 的推论 2.1 在中心为零时得到。",
+      "hypotheses": "同一索引内同时约束实系数、首一、非常数及全部根在闭单位区间。",
+      "nonvacuity": "取 f=X²−1。严格不等式 |x²−1|<1 等价于 0<x²<2。对应集合为 (−√2,0)∪(0,√2)，勒贝格测度为 2√2，所以上界可达。",
+      "quantifiers": "⨆ 的索引遍历全部合格 f，涵盖所有正次数。等式同时要求上界与锐性。",
+      "scope_and_credit": "Erdős、Herzog 和 Piranian 提出普遍上界并在定理 3 处理端点。Elbert 完成普遍上界的书面证明，Tao 后来给出对数势证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a5376b94d8889c3eac6da69814db76e95d420ce26827620c4672e0001ed5841b",
+  "repository": "lean4human/L4H-20261215-093804-3EFE-SharpRealPolynomialSublevelMeasure",
+  "reviewer_operation": "site-review-xyqqRw7cAz6D3fXMkKbuR9WaKB_aSMB469jfhHIi7w0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊 §1 第 125 页公式 (1) 将多项式写成首一线性因子的乘积，并用严格不等式定义 E。§3 第 131 页问题 1 询问 Iᵣ 上的上下确界，紧随其后的猜想对单位闭区间 I 给出统一测度上界。 第 131 页定理 3 的端点结论给出部分上界，普遍方向在原刊明确作为猜想提出。取 f=X²−1。严格不等式 |x²−1|<1 等价于 0<x²<2。对应集合为 (−√2,0)∪(0,√2)，勒贝格测度为 2√2，所以上界可达。 因此完整冻结命题精确回答单位区间上确界。原刊第 132 页另行讨论下确界。Elbert Part II 的 (0.1) 和 Tao 的推论 2.1 均涵盖本题的全部正次数。对每个非常数实多项式，满足 |f(x)|=1 的实数是 f−1 或 f+1 的根。两个多项式均非零，故这部分为有限零测集。闭次水平集的上界也可直接由集合包含关系传给严格次水平集。",
+  "source_digest": "66acd564c4944d992638b5385ae402e5ce23a4e8a4912559790516d698ae1b03",
+  "target_id": "proposition"
+}
